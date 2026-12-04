@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow — Academic Task &amp; Focus Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <div>
+          <h1>StudyFlow</h1>
+          <p class="subtitle">Academic Task &amp; Pomodoro Focus Planner</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="btn btn-secondary" type="button" aria-label="Toggle dark mode">
+          Toggle Theme
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="card timer-card" aria-labelledby="timer-heading">
+        <div class="card-header">
+          <h2 id="timer-heading">Focus Timer</h2>
+          <div class="mode-pills" role="group" aria-label="Timer modes">
+            <button class="pill active" data-mode="focus" type="button">Focus (25m)</button>
+            <button class="pill" data-mode="short" type="button">Short Break (5m)</button>
+            <button class="pill" data-mode="long" type="button">Long Break (15m)</button>
+          </div>
+        </div>
+
+        <div class="timer-display" id="timer-display" aria-live="polite">25:00</div>
+        <p class="active-task-label" id="active-task-label">No active task selected</p>
+
+        <div class="timer-controls">
+          <button id="start-pause-btn" class="btn btn-primary" type="button">Start</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-value" id="sessions-count">0</span>
+            <span class="stat-label">Sessions Today</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="completed-count">0</span>
+            <span class="stat-label">Tasks Done</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="pending-count">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card tasks-card" aria-labelledby="tasks-heading">
+        <div class="card-header">
+          <h2 id="tasks-heading">Coursework &amp; Tasks</h2>
+          <div class="filter-group" role="group" aria-label="Task filters">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="pending" type="button">Pending</button>
+            <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+          </div>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <input
+            id="task-title"
+            type="text"
+            placeholder="Add assignment, lab, or reading..."
+            required
+            maxlength="120"
+            aria-label="Task title"
+          />
+          <input
+            id="task-course"
+            type="text"
+            placeholder="Course (e.g., CS301)"
+            maxlength="24"
+            aria-label="Course code"
+          />
+          <select id="task-priority" aria-label="Priority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+          <input id="task-due" type="date" aria-label="Due date" />
+          <button class="btn btn-primary" type="submit">Add Task</button>
+        </form>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        <p id="empty-state" class="empty-state hidden">
+          No tasks match the current filter. Add a coursework task above to get started.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Data is saved locally in your browser using <code>localStorage</code>.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
