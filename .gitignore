@@ -1,0 +1,10 @@
+# User scratch files
+AC3
+P.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
